@@ -20,7 +20,7 @@ namespace RheologicalModelLib
         public double ShearStress(double gamma)
         {
             double admGammaN = Math.Pow(gamma / this.CharacteristicShearRate, this.ConsistencyIndex);
-            return this.ViscosityInfty * Math.Pow((1.0 + admGammaN) / (this.Xi + admGammaN), 2);
+            return this.ViscosityInfty * gamma * Math.Pow((1.0 + admGammaN) / (this.Xi + admGammaN), 2);
         }
     }//class
 }//namespace

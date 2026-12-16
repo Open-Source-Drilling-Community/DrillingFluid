@@ -11,7 +11,8 @@ The solution is composed of:
   - *dependencies* = some external microservices (OpenApi schemas in json format)
 - **Model**
   - defines the main classes and methods to run the microservice
-  - *dependencies* = BaseModels
+  - fits the rheological models (power law, Bingham, Herschel-Bulkley, Quemada, Robertson-Stiff) to the flow curves with the NuGet package OSDC.DotnetLibraries.Drilling.Rheology. The parameters are null when a model cannot be fitted to the readings
+  - *dependencies* = BaseModels, OSDC.DotnetLibraries.Drilling.Rheology
 - **Service**
   - defines the proper microservice API
   - *dependencies* = Model

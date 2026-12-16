@@ -197,9 +197,10 @@
         {                        
             xData.Clear();
             yData.Clear();
+            // The parameters are null when the model could not be fitted; the table is then shown without a curve
             switch (drillingFluidOrderInstance.RheologicalModelsEnum)
             {
-                case RheologicalModelsEnum.Quemada:
+                case RheologicalModelsEnum.Quemada when rheoModel.QuemadaViscosityInfty != null:
                 {
                     QuemadaModel quemadaModel = new QuemadaModel(rheoModel);
                     for (double gamma = 0.1; gamma < maxShearRate; gamma += deltaGamma)
@@ -209,7 +210,7 @@
                     }
                     break;
                 }
-                case RheologicalModelsEnum.PowerLaw:
+                case RheologicalModelsEnum.PowerLaw when rheoModel.PowerLawViscosityInfty != null:
                 {
                     PowerLawModel powerLawModel = new PowerLawModel(rheoModel);
                     for (double gamma = 0.1; gamma < maxShearRate; gamma += deltaGamma)
@@ -219,7 +220,7 @@
                     }
                     break;
                 }
-                case RheologicalModelsEnum.RobertsonStiff:
+                case RheologicalModelsEnum.RobertsonStiff when rheoModel.RobertsonStiffYieldStress != null:
                 {
                     RobertsonStiffModel robertsonStiffModel = new RobertsonStiffModel(rheoModel);
                     for (double gamma = 0.1; gamma < maxShearRate; gamma += deltaGamma)
@@ -229,7 +230,7 @@
                     }
                     break;
                 }
-                case RheologicalModelsEnum.HerschelBulkley:
+                case RheologicalModelsEnum.HerschelBulkley when rheoModel.HerschelBulkleyViscosityInfty != null:
                 {
                     HerschelBulkleyModel herschelBulkleyModel = new HerschelBulkleyModel(rheoModel);
                     for (double gamma = 0.1; gamma < maxShearRate; gamma += deltaGamma)
@@ -239,7 +240,7 @@
                     }
                     break;
                 }
-                case RheologicalModelsEnum.Bingham:
+                case RheologicalModelsEnum.Bingham when rheoModel.BinghamViscosityInfty != null:
                 {
                     BinghamPlasticModel binghamPlasticModel = new BinghamPlasticModel(rheoModel);
                     for (double gamma = 0.1; gamma < maxShearRate; gamma += deltaGamma)

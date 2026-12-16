@@ -49,6 +49,9 @@ namespace NORCE.Drilling.DrillingFluid.Model
         
         public PTModelExtrapolation PTModelExtrapolation { get; set; }
         public RheologicalModelsEnum RheologicalModelsEnum { get; set; }
+        /// <summary>
+        /// Not used: the rheological models are fitted without a particle swarm. Kept for the sake of stored orders and existing clients.
+        /// </summary>
         public ParticleSwarmSolverOptions? Options { get; set; } = new ParticleSwarmSolverOptions
         {
             NumberOfIterations = 100_000,
@@ -130,15 +133,6 @@ namespace NORCE.Drilling.DrillingFluid.Model
         private List<GenericRheologicalModel> CalibrateRheologicalModel()
         {
             List<GenericRheologicalModel> genericRheologicalModelList = new();
-            // Lop 
-            if (this.Options == null)
-            {
-                this.Options =  new ParticleSwarmSolverOptions
-                {
-                    NumberOfIterations = 100_000,
-                    NumberOfParticles = 100
-                };
-            }//Close if Options is null
              // Create the conversions for the current rheometer
             postProcessedFlowCurve = DrillingFluidDescription!.FlowCurve;
             RheometerConversions rheometerConversions = new RheometerConversions(DrillingFluidDescription.FlowCurve.CouetteRheometer); 
@@ -165,88 +159,10 @@ namespace NORCE.Drilling.DrillingFluid.Model
                     tempPressure = (double)flowCurveTable.Pressure.GaussianValue.Mean;
                 }//close: if pressure null
                 List<ModelShared.RheometerMeasurement> rheometerMeasurements = flowCurveTable.RheometerMeasurements;
-                ModelOptimizationOrder optimizationOrder = new ModelOptimizationOrder(this.Options, rheometerMeasurements, this.RheologicalModelsEnum);
-                switch (this.RheologicalModelsEnum)
+                if (this.RheologicalModelsEnum != RheologicalModelsEnum.Unkown)
                 {
-                    case RheologicalModelsEnum.PowerLaw:
-                        {
-                            genericRheologicalModelList.Add(
-                            new GenericRheologicalModel
-                            {
-                                Temperature = tempTemperature,
-                                Pressure = tempPressure,
-                                RheologicalModelUsed = RheologicalModelsEnum,
-                                PowerLawViscosityInfty = optimizationOrder.RheologicalModelToFit!.ViscosityInfty,
-                                PowerLawConsistencyIndex = optimizationOrder.RheologicalModelToFit!.ConsistencyIndex,
-                            }
-                            );
-                            break;
-                        }//Close case PowerLaw
-                    case RheologicalModelsEnum.Bingham:
-                        {
-                            genericRheologicalModelList.Add(
-                            new GenericRheologicalModel
-                            {
-                                Temperature = tempTemperature,
-                                Pressure = tempPressure,
-                                RheologicalModelUsed = RheologicalModelsEnum,
-                                BinghamViscosityInfty = optimizationOrder.RheologicalModelToFit!.ViscosityInfty,
-                                BinghamYieldStress = optimizationOrder.RheologicalModelToFit!.YieldStress,
-                            }
-                            );
-                            break;
-                        }//Close case Bingham
-                    case RheologicalModelsEnum.HerschelBulkley:
-                        {
-                            genericRheologicalModelList.Add(
-                            new GenericRheologicalModel
-                            {
-                                Temperature = tempTemperature,
-                                Pressure = tempPressure,
-                                RheologicalModelUsed = RheologicalModelsEnum,
-                                HerschelBulkleyViscosityInfty = optimizationOrder.RheologicalModelToFit!.ViscosityInfty,
-                                HerschelBulkleyYieldStress = optimizationOrder.RheologicalModelToFit!.YieldStress,
-                                HerschelBulkleyConsistencyIndex = optimizationOrder.RheologicalModelToFit!.ConsistencyIndex
-                            }
-                            );
-                            break;
-                        }//Close case HerschelBulkley
-                    case RheologicalModelsEnum.Quemada:
-                        {
-                            genericRheologicalModelList.Add(
-                            new GenericRheologicalModel
-                            {
-                                Temperature = tempTemperature,
-                                Pressure = tempPressure,
-                                RheologicalModelUsed = RheologicalModelsEnum,
-                                QuemadaViscosityInfty = optimizationOrder.RheologicalModelToFit!.ViscosityInfty,
-                                QuemadaConsistencyIndex = optimizationOrder.RheologicalModelToFit!.ConsistencyIndex,
-                                QuemadaCharacteristicShearRate = optimizationOrder.RheologicalModelToFit!.CharacteristicShearRate,
-                                QuemadaXi = optimizationOrder.RheologicalModelToFit!.Xi
-                            }
-                            );
-                            break;
-                        }//Close case Quemada
-                    case RheologicalModelsEnum.RobertsonStiff:
-                        {
-                            genericRheologicalModelList.Add(
-                            new GenericRheologicalModel
-                            {
-                                Temperature = tempTemperature,
-                                Pressure = tempPressure,
-                                RheologicalModelUsed = RheologicalModelsEnum,
-                                RobertsonStiffYieldStress = optimizationOrder.RheologicalModelToFit!.YieldStress,
-                                RobertsonStiffCharacteristicShearRate = optimizationOrder.RheologicalModelToFit!.CharacteristicShearRate,
-                                RobertsonStiffConsistencyIndex = optimizationOrder.RheologicalModelToFit!.ConsistencyIndex
-                            }
-                            );
-                            break;
-                        }//Close case RobertsonStiff
-                    case RheologicalModelsEnum.Unkown:
-                        {
-                            break;
-                        }//Close case Unkown                
-                }//Close switch rheological model
+                    genericRheologicalModelList.Add(RheologicalModelCalibration.Calibrate(rheometerMeasurements, this.RheologicalModelsEnum, tempTemperature, tempPressure));
+                }
             }//Close foreach flowtable loop
             return genericRheologicalModelList;
         }

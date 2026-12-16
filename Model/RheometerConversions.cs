@@ -54,7 +54,7 @@ namespace NORCE.Drilling.DrillingFluid.Model
                         {
                             double omega = flowCurveTable.RheometerMeasurements[i].BobNewtonianShearRate * (ksi2 - 1) / (2.0 * ksi2);
                             flowCurveTable.RheometerMeasurements[i].RotationalSpeed = omega / (2.0 * Math.PI);
-                            flowCurveTable.RheometerMeasurements[i].IsoNewtonianShearRate = 2.0 * ksi2 * omega / (ksi2 - 1.0);
+                            flowCurveTable.RheometerMeasurements[i].IsoNewtonianShearRate = ksi2p1 * omega / (ksi2 - 1.0);
                         }
                         break;
                     }
