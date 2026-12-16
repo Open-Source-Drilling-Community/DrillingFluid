@@ -183,14 +183,34 @@
                 new Scatter
                 {
                     Mode = ModeFlag.Markers,     
-                    Marker = new Marker {Color = $"rgb(0,0,{255*(Ntables-j)/Ntables})"},                         
+                    Marker = new Marker {Color = $"rgb(0,0,{255*(Ntables-j)/Ntables})", Symbol = Plotly.Blazor.Traces.ScatterLib.MarkerLib.SymbolEnum.CircleOpen},
                     X = xReferenceData, // X-coordinate (e.g., in data units or paper units)
                     Y = yReferenceData, // Y-coordinate
                     ShowLegend = true,
-                    Name = chartLegends[chartLegends.Count-1]
+                    Name = chartLegends[chartLegends.Count-1] + "   measured"
                 });
             j++;
         }//Close loop in flow curve tables
+        // The readings corrected for non-Newtonian flow, which the models are fitted to. There are none when they could not be corrected, or in older orders
+        j = 0;
+        foreach (GenericRheologicalModel rheoModel in drillingFluidOrderInstance.CompletedDrillingFluid.RheologicalModelProperties)
+        {
+            if (rheoModel.CorrectedFlowCurve != null && rheoModel.CorrectedFlowCurve.Count > 0)
+            {
+                maxShearRate = Math.Max(maxShearRate, rheoModel.CorrectedFlowCurve.Max(point => point.ShearRate));
+                await chart.AddTrace(
+                    new Scatter
+                    {
+                        Mode = ModeFlag.Markers,
+                        Marker = new Marker {Color = $"rgb(0,0,{255*(Ntables-j)/Ntables})"},
+                        X = rheoModel.CorrectedFlowCurve.Select(point => (object) Parent.FromSI(point.ShearRate, "FluidShearRate")).ToList(),
+                        Y = rheoModel.CorrectedFlowCurve.Select(point => (object) Parent.FromSI(point.ShearStress, "FluidShearStress")).ToList(),
+                        ShowLegend = true,
+                        Name = chartLegends[j] + "   corrected"
+                    });
+            }
+            j++;
+        }
         deltaGamma = maxShearRate/100.0;
         j = 0;
         foreach (GenericRheologicalModel rheoModel in drillingFluidOrderInstance.CompletedDrillingFluid.RheologicalModelProperties)
@@ -259,7 +279,7 @@
                     X = xData, // X-coordinate (e.g., in data units or paper units)
                     Y = yData, // Y-coordinate
                     ShowLegend = true,
-                    Name = chartLegends[j]
+                    Name = chartLegends[j] + "   fitted"
                 });
             j++;                                                            
         }//End foreach   

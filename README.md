@@ -11,7 +11,7 @@ The solution is composed of:
   - *dependencies* = some external microservices (OpenApi schemas in json format)
 - **Model**
   - defines the main classes and methods to run the microservice
-  - fits the rheological models (power law, Bingham, Herschel-Bulkley, Quemada, Robertson-Stiff) to the flow curves with the NuGet package OSDC.DotnetLibraries.Drilling.Rheology. The parameters are null when a model cannot be fitted to the readings
+  - fits the rheological models (power law, Bingham, Herschel-Bulkley, Quemada, Robertson-Stiff) to the flow curves with the NuGet package OSDC.DotnetLibraries.Drilling.Rheology. The readings are first corrected for the non-Newtonian flow in the gap (Skadsem and Saasen 2019) and at the ends of the bob (Lac and Parry 2017). The corrected points are returned in `CorrectedFlowCurve`, which is null when the readings cannot be corrected: incomplete rheometer dimensions, fewer than three speeds, or no Herschel-Bulkley law that fits them. The model is then fitted to the ISO Newtonian values. The parameters are null when a model cannot be fitted to the readings
   - *dependencies* = BaseModels, OSDC.DotnetLibraries.Drilling.Rheology
 - **Service**
   - defines the proper microservice API

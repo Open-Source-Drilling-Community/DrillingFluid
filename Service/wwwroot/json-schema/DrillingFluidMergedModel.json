@@ -5780,6 +5780,13 @@
             "type": "number",
             "format": "double"
           },
+          "CorrectedFlowCurve": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShearRateAndStress"
+            },
+            "nullable": true
+          },
           "PowerLawViscosityInfty": {
             "type": "number",
             "format": "double",
@@ -6091,6 +6098,20 @@
           "_1"
         ],
         "type": "string"
+      },
+      "ShearRateAndStress": {
+        "type": "object",
+        "properties": {
+          "shearRate": {
+            "type": "number",
+            "format": "double"
+          },
+          "shearStress": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": { }
       },
       "ParticleSwarmSolverOptions": {
         "type": "object"

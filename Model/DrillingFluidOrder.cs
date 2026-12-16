@@ -161,7 +161,7 @@ namespace NORCE.Drilling.DrillingFluid.Model
                 List<ModelShared.RheometerMeasurement> rheometerMeasurements = flowCurveTable.RheometerMeasurements;
                 if (this.RheologicalModelsEnum != RheologicalModelsEnum.Unkown)
                 {
-                    genericRheologicalModelList.Add(RheologicalModelCalibration.Calibrate(rheometerMeasurements, this.RheologicalModelsEnum, tempTemperature, tempPressure));
+                    genericRheologicalModelList.Add(RheologicalModelCalibration.Calibrate(rheometerMeasurements, postProcessedFlowCurve.CouetteRheometer, this.RheologicalModelsEnum, tempTemperature, tempPressure));
                 }
             }//Close foreach flowtable loop
             return genericRheologicalModelList;

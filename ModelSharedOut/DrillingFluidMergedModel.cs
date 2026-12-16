@@ -13054,6 +13054,9 @@ namespace NORCE.Drilling.DrillingFluid.ModelShared
         [System.Text.Json.Serialization.JsonPropertyName("Pressure")]
         public double Pressure { get; set; }
 
+        [System.Text.Json.Serialization.JsonPropertyName("CorrectedFlowCurve")]
+        public System.Collections.Generic.List<ShearRateAndStress> CorrectedFlowCurve { get; set; }
+
         [System.Text.Json.Serialization.JsonPropertyName("PowerLawViscosityInfty")]
         public double? PowerLawViscosityInfty { get; set; }
 
@@ -13428,6 +13431,27 @@ namespace NORCE.Drilling.DrillingFluid.ModelShared
 
         [System.Runtime.Serialization.EnumMember(Value = @"_1")]
         _1 = 1,
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.6.2.0 (NJsonSchema v11.5.2.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class ShearRateAndStress
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("shearRate")]
+        public double ShearRate { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("shearStress")]
+        public double ShearStress { get; set; }
+
+        private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
+
+        [System.Text.Json.Serialization.JsonExtensionData]
+        public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
+        {
+            get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
+            set { _additionalProperties = value; }
+        }
 
     }
 

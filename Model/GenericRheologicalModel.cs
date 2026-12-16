@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using NORCE.Drilling.DrillingFluid.ModelShared;
+
 namespace NORCE.Drilling.DrillingFluid.Model
 {
     public class GenericRheologicalModel
@@ -14,6 +17,12 @@ namespace NORCE.Drilling.DrillingFluid.Model
         /// Pressure of the measurements
         /// </summary>
         public double Pressure { get; set; }
+        /// <summary>
+        /// The readings that the model is fitted to: shear rates [1/s] and shear stresses [Pa] at the bob, corrected for the non-Newtonian flow in the
+        /// gap (Skadsem and Saasen 2019) and at the ends of the bob (Lac and Parry 2017). Null when the readings could not be corrected, and for
+        /// fits from before the correction was added. The model is then fitted to the ISO Newtonian values.
+        /// </summary>
+        public List<ShearRateAndStress>? CorrectedFlowCurve { get; set; }
         
         /// <summary>
         /// Power law model viscosity coefficient
